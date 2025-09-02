@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earthquake Epicenter Detectives - Standards Alignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .selector-section {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #e74c3c;
+        }
+
+        .selector-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .state-selector {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .state-selector:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+        }
+
+        .standards-display {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .standards-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .standards-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .standards-section {
+            margin-bottom: 25px;
+            background: #fff5f5;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .standards-section h3 {
+            color: #e74c3c;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+        }
+
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .standard-code {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 0.9rem;
+        }
+
+        .standard-text {
+            margin-top: 5px;
+            color: #555;
+        }
+
+        .activity-info {
+            background: #ffe8e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e74c3c;
+        }
+
+        .activity-info h3 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: #fff5f5;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .selector-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚨 Earthquake Epicenter Detectives</h1>
+            <p>Standards Alignment Tool for Teachers</p>
+        </div>
+
+        <div class="content">
+            <div class="activity-info">
+                <h3>Activity Overview</h3>
+                <p><strong>Earthquake Epicenter Detectives</strong> puts students in the role of emergency seismologists who must rapidly locate earthquake epicenters and determine focus depths using real scientific methods. Teams use triangulation, seismic wave timing, and mathematical analysis to solve earthquake mysteries while understanding the critical importance of rapid response for emergency services and tsunami warnings.</p>
+            </div>
+
+            <div class="selector-section">
+                <div class="selector-label">Select your state or standards framework:</div>
+                <select id="stateSelector" class="state-selector">
+                    <option value="">Choose your state...</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="california">California</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="florida">Florida</option>
+                    <option value="new_york">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="north_carolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                </select>
+            </div>
+
+            <div id="standardsDisplay" class="standards-display">
+                <!-- Standards content will be populated here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Part of the Conceptual Academy Earth Science Field Journal Series</p>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                sections: {
+                    "High School Earth Science": [
+                        {
+                            code: "HS-ESS1-2",
+                            text: "Develop and use models to construct an explanation of how geoscience processes have changed Earth's surface at varying time and spatial scales."
+                        },
+                        {
+                            code: "HS-ESS3-2", 
+                            text: "Evaluate technological solutions for monitoring and minimizing human impacts on natural hazards."
+                        },
+                        {
+                            code: "HS-ESS3-3",
+                            text: "Create a computational simulation to illustrate the relationships among management of natural resources and human activities and environmental impact."
+                        }
+                    ],
+                    "Science & Engineering Practices": [
+                        {
+                            code: "Using Mathematics and Computational Thinking",
+                            text: "Students use mathematical calculations to determine earthquake location through triangulation and wave timing analysis."
+                        },
+                        {
+                            code: "Analyzing and Interpreting Data", 
+                            text: "Students analyze seismic wave data from multiple stations to locate epicenters and determine focus depths."
+                        },
+                        {
+                            code: "Constructing Explanations",
+                            text: "Students construct explanations connecting earthquake location and depth to emergency response priorities."
+                        }
+                    ],
+                    "Mathematics Integration": [
+                        {
+                            code: "HSG-MG.A.1",
+                            text: "Use geometric shapes, their measures, and their properties to describe objects (triangulation for epicenter location)."
+                        },
+                        {
+                            code: "HSG-MG.A.3",
+                            text: "Apply geometric methods to solve design problems (earthquake location using circles and intersection points)."
+                        }
+                    ]
+                }
+            },
+            california: {
+                title: "California Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "ES 3d",
+                            text: "Students know why and how earthquakes occur and the scales used to measure their intensity and magnitude."
+                        },
+                        {
+                            code: "ES 3e",
+                            text: "Students know there are layers of Earth and that mechanical and chemical properties change with depth."
+                        },
+                        {
+                            code: "ES 3f",
+                            text: "Students know how to explain the properties of rocks based on the physical and chemical conditions in which they formed, including plate tectonic processes."
+                        }
+                    ],
+                    "Investigation & Experimentation": [
+                        {
+                            code: "IE 1a",
+                            text: "Select and use appropriate tools and technology to perform tests, collect data, analyze relationships, and display data."
+                        },
+                        {
+                            code: "IE 1c",
+                            text: "Identify possible reasons for inconsistent results, such as sources of error or uncontrolled conditions."
+                        },
+                        {
+                            code: "IE 1d",
+                            text: "Formulate explanations by using logic and evidence."
+                        }
+                    ]
+                }
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                sections: {
+                    "Earth and Space Science": [
+                        {
+                            code: "ESS 7A",
+                            text: "Analyze how plate tectonics is a unifying theory that explains a variety of phenomena including seafloor spreading, earthquakes, volcanoes, and mountain building."
+                        },
+                        {
+                            code: "ESS 11A", 
+                            text: "Analyze the impact of human activities and technology on the environment including mining, deforestation, farming, and fossil fuel use."
+                        },
+                        {
+                            code: "ESS 11B",
+                            text: "Evaluate the impact of research and technology on scientific thought relating to Earth and space science."
+                        }
+                    ],
+                    "Scientific Investigation": [
+                        {
+                            code: "ESS 2E",
+                            text: "Plan and implement investigative procedures including making observations, asking well-defined questions, formulating testable hypotheses, and selecting equipment and technology."
+                        },
+                        {
+                            code: "ESS 2G",
+                            text: "Evaluate the significance of the results of scientific investigations and communicate conclusions using appropriate methods."
+                        }
+                    ]
+                }
+            },
+            florida: {
+                title: "Florida Science Standards",
+                sections: {
+                    "Earth/Space Science": [
+                        {
+                            code: "SC.912.E.6.1",
+                            text: "Describe and differentiate the layers of Earth and the interactions among them."
+                        },
+                        {
+                            code: "SC.912.E.6.3", 
+                            text: "Analyze the scientific theory of plate tectonics and identify related major processes and features as a result of moving plates."
+                        },
+                        {
+                            code: "SC.912.E.6.6",
+                            text: "Analyze the interactions that occur among the geosphere, hydrosphere, atmosphere, and biosphere."
+                        }
+                    ],
+                    "Nature of Science": [
+                        {
+                            code: "SC.912.N.1.1",
+                            text: "Define a problem based on a specific body of knowledge, ask questions, and form a testable hypothesis."
+                        },
+                        {
+                            code: "SC.912.N.1.3",
+                            text: "Recognize that the strength and usefulness of a scientific claim is evaluated through scientific argumentation, which depends on critical and logical thinking, and the active consideration of alternative scientific explanations."
+                        }
+                    ]
+                }
+            },
+            new_york: {
+                title: "New York State Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "ES 2.1m",
+                            text: "The location of earthquakes and volcanoes generally coincide with plate boundaries."
+                        },
+                        {
+                            code: "ES 2.1n",
+                            text: "Earthquakes and volcanoes present geologic hazards to humans."
+                        },
+                        {
+                            code: "ES 2.2j",
+                            text: "Human activities can induce hazardous conditions and may result in increased exposure to risk."
+                        }
+                    ],
+                    "Scientific Inquiry": [
+                        {
+                            code: "SI 1.1a",
+                            text: "Formulate a testable hypothesis and use reference materials to build support for reasonable explanations."
+                        },
+                        {
+                            code: "SI 1.3a",
+                            text: "Use various methods of representing and organizing observations and data."
+                        },
+                        {
+                            code: "SI 3.1a",
+                            text: "Interpretation of data leads to development of additional hypotheses, the formulation of generalizations, or explanations of natural phenomena."
+                        }
+                    ]
+                }
+            },
+            pennsylvania: {
+                title: "Pennsylvania Science Standards",
+                sections: {
+                    "Earth Sciences": [
+                        {
+                            code: "3.5.10.A",
+                            text: "Describe concepts about the structure and formation of Earth and its resources."
+                        },
+                        {
+                            code: "3.5.12.A",
+                            text: "Relate plate tectonics to both slow and rapid changes in the earth's surface."
+                        },
+                        {
+                            code: "3.5.12.D",
+                            text: "Analyze the need for emergency preparedness in response to various geological events."
+                        }
+                    ],
+                    "Nature of Science": [
+                        {
+                            code: "3.2.10.A",
+                            text: "Apply the components of scientific processes to different types of investigations."
+                        },
+                        {
+                            code: "3.2.12.C",
+                            text: "Evaluate experimental information for accuracy and adherence to science processes."
+                        }
+                    ]
+                }
+            },
+            illinois: {
+                title: "Illinois Science Standards",
+                sections: {
+                    "Earth's Systems": [
+                        {
+                            code: "HS-ESS2-2",
+                            text: "Analyze and interpret data on the distribution of fossils and rocks, continental shapes, and seafloor structures to provide evidence of past plate motions."
+                        },
+                        {
+                            code: "HS-ESS2-3",
+                            text: "Develop a model based on evidence of Earth's interior to describe the cycling of matter by thermal convection."
+                        }
+                    ],
+                    "Earth and Human Activity": [
+                        {
+                            code: "HS-ESS3-2",
+                            text: "Evaluate technologies for monitoring and minimizing human impacts on the environment."
+                        },
+                        {
+                            code: "HS-ESS3-4", 
+                            text: "Evaluate technological solutions for monitoring and minimizing impacts of natural hazards."
+                        }
+                    ]
+                }
+            },
+            ohio: {
+                title: "Ohio Science Standards",
+                sections: {
+                    "Earth and Space Sciences": [
+                        {
+                            code: "ESS.ES.4",
+                            text: "The interactions between the hydrosphere and atmosphere drive the weather and climate system."
+                        },
+                        {
+                            code: "ESS.ES.5",
+                            text: "The atmosphere, hydrosphere and geosphere interact and change in response to energy from the sun and Earth's interior."
+                        },
+                        {
+                            code: "ESS.ES.6",
+                            text: "An earth system consists of the interactions of its living and nonliving elements over a wide range of spatial and temporal scales."
+                        }
+                    ],
+                    "Scientific Inquiry": [
+                        {
+                            code: "SI.A.1",
+                            text: "Pose questions and define problems in ways that guide investigation and design."
+                        },
+                        {
+                            code: "SI.A.8",
+                            text: "Communicate and support a scientific argument."
+                        }
+                    ]
+                }
+            },
+            georgia: {
+                title: "Georgia Science Standards",
+                sections: {
+                    "Earth Systems": [
+                        {
+                            code: "SES4c",
+                            text: "Relate the position of Georgia to significant geologic features (Blue Ridge, Piedmont, Coastal Plain, Valley and Ridge)."
+                        },
+                        {
+                            code: "SES5b",
+                            text: "Describe the physical characteristics of the ocean floor and explain the process of seafloor spreading."
+                        },
+                        {
+                            code: "SES5c",
+                            text: "Explain the relationship of lithospheric plates to earthquakes and volcanic eruptions."
+                        }
+                    ],
+                    "Environmental Issues": [
+                        {
+                            code: "SES6a",
+                            text: "Relate natural hazards to their impact on human populations."
+                        },
+                        {
+                            code: "SES6b",
+                            text: "Explain the costs and benefits of regulation and safety measures."
+                        }
+                    ]
+                }
+            },
+            north_carolina: {
+                title: "North Carolina Science Standards",
+                sections: {
+                    "Earth/Environmental Science": [
+                        {
+                            code: "EEn.2.1.1",
+                            text: "Explain how processes and forces affect the lithosphere (including the theory of plate tectonics, volcanic eruptions, earthquakes, mountain building, and metamorphism)."
+                        },
+                        {
+                            code: "EEn.2.1.2", 
+                            text: "Predict the locations of volcanoes, earthquakes, and faults based on information contained in a variety of maps."
+                        },
+                        {
+                            code: "EEn.2.8.1",
+                            text: "Evaluate human behaviors in terms of how likely they are to ensure the ability to live sustainably on Earth."
+                        }
+                    ],
+                    "Scientific Investigation": [
+                        {
+                            code: "EEn.1.1.1",
+                            text: "Explain the use of technology and digital tools as a scientific process skill."
+                        },
+                        {
+                            code: "EEn.1.1.2",
+                            text: "Develop, use and refine models to understand or represent phenomena, processes and relationships."
+                        }
+                    ]
+                }
+            },
+            michigan: {
+                title: "Michigan Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "HS-ESS2-1",
+                            text: "Develop a model to illustrate how Earth's internal and surface processes operate at different spatial and temporal scales to form continental and ocean-floor features."
+                        },
+                        {
+                            code: "HS-ESS2-2",
+                            text: "Analyze and interpret data on the distribution of fossils and rocks, continental shapes, and seafloor structures to provide evidence of past plate motions."
+                        },
+                        {
+                            code: "HS-ESS3-2",
+                            text: "Evaluate technologies for monitoring and minimizing human impacts on the environment."
+                        }
+                    ],
+                    "Engineering Design": [
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints."
+                        }
+                    ]
+                }
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState && standardsData[selectedState]) {
+                displayStandards(selectedState);
+                displayDiv.style.display = 'block';
+            } else {
+                displayDiv.style.display = 'none';
+            }
+        });
+
+        function displayStandards(state) {
+            const data = standardsData[state];
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            let html = `
+                <div class="standards-header">
+                    <h2>${data.title}</h2>
+                    <p>Standards addressed by the Earthquake Epicenter Detectives activity</p>
+                </div>
+            `;
+            
+            for (const [sectionName, standards] of Object.entries(data.sections)) {
+                html += `
+                    <div class="standards-section">
+                        <h3>${sectionName}</h3>
+                `;
+                
+                standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-text">${standard.text}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            displayDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
